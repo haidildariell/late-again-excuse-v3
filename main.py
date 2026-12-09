@@ -24,11 +24,12 @@ def compose_line():
 
 
 def validate(line):
-    """Enforce the competition gate: 1-140 chars, single line, not blank."""
+    """Enforce the competition gate: 1-140 chars, single line, one sentence."""
     assert isinstance(line, str), "line must be a string"
     assert line.strip(), "line must not be whitespace-only"
     assert "\n" not in line and "\r" not in line, "line must be a single line"
     assert 1 <= len(line) <= 140, "line must be 1-140 characters"
+    assert line.count(".") == 1 and line.endswith("."), "line must be exactly one sentence"
     return line
 
 
